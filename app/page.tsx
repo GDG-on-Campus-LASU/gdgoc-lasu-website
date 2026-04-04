@@ -1,65 +1,126 @@
-import Image from "next/image";
+import styles from './page.module.css';
+import Link from 'next/link';
 
 export default function Home() {
+  const tracks = [
+    {
+      id: "software",
+      title: "Software Engineering",
+      description: "Build robust web, mobile, and backend applications using modern tools and frameworks.",
+      color: "var(--google-blue)",
+      icon: "</>"
+    },
+    {
+      id: "cloud",
+      title: "Cloud & Infrastructure",
+      description: "Learn how to deploy, scale, and manage applications on Google Cloud Platform.",
+      color: "var(--google-green)",
+      icon: "☁️"
+    },
+    {
+      id: "data",
+      title: "Data & AI",
+      description: "Explore machine learning, data science, and AI technologies to solve real-world problems.",
+      color: "var(--primary-yellow)",
+      icon: "🧠"
+    },
+    {
+      id: "design",
+      title: "UI/UX Design",
+      description: "Craft beautiful and user-centric interfaces that deliver amazing experiences.",
+      color: "var(--google-red)",
+      icon: "✨"
+    }
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className={styles.main}>
+      {/* Hero Section */}
+      <section className={`${styles.hero} container`}>
+        <div className="animate-slide-down">
+          <div className={styles.heroBadge}>Welcome to GDGOC LASU</div>
+          <h1 className={styles.heroTitle}>
+            Empowering Next-Gen Innovators
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className={styles.heroSubtitle}>
+            Join the largest community of tech enthusiasts, developers, and designers at Lagos State University. Learn, connect, and build together.
           </p>
+          <div className={styles.heroActions}>
+            <Link href="#join" className="btn-primary">Become a Member</Link>
+            <Link href="#events" className="btn-secondary">Upcoming Events</Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Ticker Tape */}
+      <div className={styles.tickerWrapper}>
+        <div className={styles.tickerContent}>
+          {Array(10).fill("LEARN • CONNECT • GROW • ").join("")}
         </div>
-      </main>
-    </div>
+      </div>
+
+      /* Highlights / Tracks Section */
+      <section id="tracks" className={`container ${styles.section}`}>
+        <div className={styles.sectionHeader}>
+          <h2 className={styles.sectionTitle}>Focus Areas</h2>
+          <p className={styles.sectionSubtitle}>Discover your passion across our diverse technical tracks.</p>
+        </div>
+        
+        <div className={styles.trackGrid}>
+          {tracks.map((track) => (
+            <div 
+              key={track.id} 
+              className={styles.trackCard}
+              style={{ '--track-color': track.color } as React.CSSProperties}
+            >
+              <div className={styles.trackIcon}>{track.icon}</div>
+              <h3 className={styles.trackTitle}>{track.title}</h3>
+              <p className={styles.trackDesc}>{track.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Why Join Us Section */}
+      <section id="why-join" className={styles.whyJoinSection}>
+        <div className="container">
+          <div className={styles.whyJoinGrid}>
+            <div className={styles.whyJoinContent}>
+              <h2 className={styles.sectionTitle}>Why Join Us?</h2>
+              <ul className={styles.benefitsList}>
+                <li>
+                  <strong style={{color: 'var(--google-blue)'}}>Hands-on Workshops</strong>
+                  <p>Learn directly through project-building and practical expert-led sessions.</p>
+                </li>
+                <li>
+                  <strong style={{color: 'var(--primary-yellow)'}}>Networking Opportunities</strong>
+                  <p>Connect with industry leaders, alumni, and peers to grow your network.</p>
+                </li>
+                <li>
+                  <strong style={{color: 'var(--google-green)'}}>Mentorship</strong>
+                  <p>Get guided by experienced seniors and professionals in your field.</p>
+                </li>
+              </ul>
+            </div>
+            <div className={styles.whyJoinVisual}>
+              {/* Abstract graphical element representing community */}
+              <div className={styles.abstractShape}>
+                <div className={`${styles.circle} ${styles.circleBlue}`}></div>
+                <div className={`${styles.circle} ${styles.circleRed}`}></div>
+                <div className={`${styles.circle} ${styles.circleYellow}`}></div>
+                <div className={`${styles.circle} ${styles.circleGreen}`}></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className={`container ${styles.finalCta}`}>
+        <h2 className={styles.ctaTitle}>Ready to accelerate your career?</h2>
+        <p className={styles.ctaDesc}>Join us today and be part of an amazing community.</p>
+        <button className="btn-primary" style={{ fontSize: '1.2rem', padding: '1rem 3rem' }}>Join the Community</button>
+      </section>
+    </main>
   );
 }
