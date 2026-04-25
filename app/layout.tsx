@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -7,11 +7,36 @@ import Footer from "./components/Footer";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "GDGOC LASU | Google Developer Groups On Campus",
-  description: "Empowering Next-Gen Innovators at Lagos State University through technology, networking, and skill development.",
+  description:
+    "Empowering Next-Gen Innovators at Lagos State University. Join a thriving community of developers, designers, and tech enthusiasts. Learn, connect, and build together.",
+  keywords: [
+    "GDG",
+    "Google Developer Groups",
+    "LASU",
+    "Lagos State University",
+    "tech community",
+    "software engineering",
+    "cloud",
+    "AI",
+  ],
+  openGraph: {
+    title: "GDGOC LASU | Google Developer Groups On Campus",
+    description:
+      "Empowering Next-Gen Innovators at Lagos State University through technology, community, and mentorship.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -20,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable}`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
         <Navbar />
         {children}

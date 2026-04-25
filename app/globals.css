@@ -1,32 +1,64 @@
+/* ============================================================
+   GDGOC LASU — Global Design System
+   ============================================================ */
+
 :root {
-  --bg-dark: #121212;
-  --bg-darker: #0a0a0a;
-  --bg-card: #1e1e1e;
-  --text-primary: #ffffff;
-  --text-secondary: #a0a0a0;
-  
-  --primary-yellow: #F9AB00;
-  --primary-yellow-hover: #ffbf00;
-  
-  --google-red: #EA4335;
-  --google-green: #34A853;
+  /* Brand Colors */
   --google-blue: #4285F4;
-  
-  --accent-cyan: #C3E8F3;
+  --google-red: #EA4335;
+  --google-yellow: #FBBC05;
+  --google-green: #34A853;
+
+  /* Surface Colors */
+  --cream: #FAF7F2;
+  --cream-dark: #F0EBE0;
+  --black: #0F0F0F;
+  --black-soft: #141414;
+  --black-card: #1A1A1A;
+  --black-border: rgba(255, 255, 255, 0.08);
+
+  /* Text */
+  --text-on-cream: #0F0F0F;
+  --text-on-cream-muted: #6B6860;
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-muted: #9A9A9A;
+
+  /* Fonts */
+  --font-heading: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  --font-body: var(--font-inter), 'Inter', sans-serif;
+
+  /* Spacing */
+  --section-padding: 7rem 0;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2.5rem;
+  --radius-pill: 9999px;
 }
 
-* {
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+*, *::before, *::after {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--bg-dark);
-  color: var(--text-primary);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-body);
+  background-color: var(--black);
+  color: var(--text-on-dark);
   line-height: 1.6;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -41,79 +73,187 @@ button {
   font-family: inherit;
 }
 
-/* Animations */
-@keyframes slideDown {
-  from {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+img, svg {
+  display: block;
+  max-width: 100%;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes ticker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.8s ease-out forwards;
-}
-
-.animate-slide-down {
-  animation: slideDown 0.6s ease-out forwards;
-}
-
-/* Base Utility Classes for Layout */
+/* ============================================================
+   Layout Utilities
+   ============================================================ */
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2rem;
 }
 
-/* CTA Buttons */
+.section-cream {
+  background-color: var(--cream);
+  color: var(--text-on-cream);
+}
+
+.section-dark {
+  background-color: var(--black);
+  color: var(--text-on-dark);
+}
+
+/* ============================================================
+   Typography Utilities
+   ============================================================ */
+.heading-font {
+  font-family: var(--font-heading);
+}
+
+/* ============================================================
+   Button System
+   ============================================================ */
 .btn-primary {
-  background-color: var(--primary-yellow);
-  color: var(--bg-dark);
-  padding: 0.75rem 1.5rem;
-  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--black);
+  color: var(--text-on-dark);
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-pill);
   font-weight: 700;
-  transition: all 0.2s ease-in-out;
-  display: inline-block;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  font-family: var(--font-heading);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border: 2px solid transparent;
 }
 
 .btn-primary:hover {
-  background-color: var(--primary-yellow-hover);
-  transform: scale(1.05);
-  box-shadow: 0 0 15px rgba(249, 171, 0, 0.4);
+  transform: scale(1.04);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
-.btn-secondary {
-  background-color: transparent;
-  color: var(--text-primary);
-  border: 2px solid var(--text-secondary);
-  padding: 0.75rem 1.5rem;
-  border-radius: 9999px;
+.btn-primary-cream {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--cream);
+  color: var(--text-on-cream);
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-pill);
   font-weight: 700;
-  transition: all 0.2s ease-in-out;
-  display: inline-block;
+  font-size: 0.95rem;
+  font-family: var(--font-heading);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
 }
 
-.btn-secondary:hover {
-  border-color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.05);
+.btn-primary-cream:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--text-on-cream);
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-family: var(--font-heading);
+  border: 2px solid rgba(15, 15, 15, 0.3);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  border-color: var(--black);
+  background-color: rgba(15, 15, 15, 0.05);
+}
+
+/* ============================================================
+   Keyframe Animations
+   ============================================================ */
+
+/* Marquee scroll */
+@keyframes marqueeScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Word slide up reveal */
+@keyframes wordSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gentle float */
+@keyframes floatBlob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-18px) rotate(3deg); }
+  66%       { transform: translateY(-8px) rotate(-2deg); }
+}
+
+/* Spin slow */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Scale pulse */
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.08); }
+}
+
+/* Fade + slide up (scroll reveal) */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Counter tick */
+@keyframes counterFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   Scroll Reveal Utility Classes
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for children */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+.stagger-6 { transition-delay: 0.6s; }

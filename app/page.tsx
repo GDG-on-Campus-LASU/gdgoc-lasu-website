@@ -1,126 +1,425 @@
+'use client';
+
+import ScrollReveal from './components/ScrollReveal';
+import AnimatedCounter from './components/AnimatedCounter';
+import DraggableChips from './components/DraggableChips';
+import HeroCursor from './components/HeroCursor';
 import styles from './page.module.css';
-import Link from 'next/link';
 
+
+
+/* ─── Word-slide-up hero text ─── */
+function AnimatedHeroTitle({ text }: { text: string }) {
+  const words = text.split(' ');
+  return (
+    <h1 className={styles.heroTitle} aria-label={text}>
+      {words.map((word, i) => (
+        <span key={i} className={styles.wordWrapper}>
+          <span
+            className={styles.word}
+            style={{ animationDelay: `${0.15 + i * 0.12}s` }}
+          >
+            {word}
+          </span>
+        </span>
+      ))}
+    </h1>
+  );
+}
+
+/* ─── Infinite Marquee ─── */
+function Marquee({ items }: { items: string[] }) {
+  const content = [...items, ...items]; // duplicate for seamless loop
+  return (
+    <div className={styles.marqueeWrapper}>
+      <div className={styles.marqueeTrack}>
+        {content.map((item, i) => (
+          <span key={i} className={styles.marqueeItem}>
+            {item}
+            <span className={styles.marqueeDot} aria-hidden="true">✦</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ─── Track data ─── */
+const tracks = [
+  {
+    id: 'software',
+    title: 'Software Development & Engineering',
+    description:
+      'Master full-stack web development, mobile apps, system design, and competitive programming.',
+    color: 'var(--google-blue)',
+    bgColor: '#4285F4',
+    tags: ['Full-stack web', 'Mobile apps', 'System architecture', 'DSA'],
+    specialists: [
+      'Frontend Web Development Specialist',
+      'Backend Systems Specialist',
+      'Mobile Development Specialist',
+      'Data Structures & Algorithms Specialist',
+    ],
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      </svg>
+    ),
+  },
+  {
+    id: 'cloud',
+    title: 'Infrastructure & Security',
+    description:
+      'Build secure, scalable cloud infrastructure and explore blockchain technology on GCP & AWS.',
+    color: 'var(--google-red)',
+    bgColor: '#EA4335',
+    tags: ['GCP & AWS', 'DevOps & CI/CD', 'Cybersecurity', 'Blockchain & dApps'],
+    specialists: [
+      'Cloud Computing Specialist',
+      'Cybersecurity Specialist',
+      'Web3 & Blockchain Specialist',
+    ],
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    ),
+  },
+  {
+    id: 'data',
+    title: 'Data & AI',
+    description:
+      'Explore machine learning, data science, and AI technologies to solve real-world problems.',
+    color: 'var(--google-yellow)',
+    bgColor: '#FBBC05',
+    tags: ['Machine Learning', 'Data Science', 'Python', 'TensorFlow'],
+    specialists: [
+      'Machine Learning Engineer',
+      'Data Analyst Specialist',
+      'AI Research Specialist',
+    ],
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/>
+      </svg>
+    ),
+  },
+  {
+    id: 'design',
+    title: 'Design & Management',
+    description:
+      'Craft beautiful user experiences and lead projects using agile methodologies.',
+    color: 'var(--google-green)',
+    bgColor: '#34A853',
+    tags: ['UI/UX Design', 'Figma', 'Product Management', 'Agile'],
+    specialists: [
+      'UI/UX Design Specialist',
+      'Product Manager',
+      'Project Lead Specialist',
+    ],
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+      </svg>
+    ),
+  },
+];
+
+/* ─── Benefits data ─── */
+const benefits = [
+  {
+    color: 'var(--google-blue)',
+    icon: '🎓',
+    title: 'Learn & Grow',
+    desc: 'Access to workshops, resources, and mentorship from industry professionals.',
+  },
+  {
+    color: 'var(--google-green)',
+    icon: '🚀',
+    title: 'Build Projects',
+    desc: 'Hands-on experience with real-world projects and cutting-edge technologies.',
+  },
+  {
+    color: 'var(--google-yellow)',
+    icon: '🤝',
+    title: 'Network',
+    desc: 'Connect with industry professionals, alumni, and passionate peers.',
+  },
+  {
+    color: 'var(--google-red)',
+    icon: '🏆',
+    title: 'Get Recognized',
+    desc: 'Earn certificates, showcase achievements, and build your portfolio.',
+  },
+];
+
+/* ─── Stats ─── */
+const stats = [
+  { label: 'Active Members', value: 500, suffix: '+' },
+  { label: 'Events Hosted', value: 30, suffix: '+' },
+  { label: 'Learning Tracks', value: 4, suffix: '' },
+  { label: 'Projects Built', value: 20, suffix: '+' },
+];
+
+/* ─── Marquee items ─── */
+const marqueeItems = [
+  'LEARN', 'CONNECT', 'GROW', 'BUILD', 'INNOVATE', 'DESIGN', 'SHIP',
+];
+
+/* ════════════════════════════════════════
+   MAIN PAGE
+════════════════════════════════════════ */
 export default function Home() {
-  const tracks = [
-    {
-      id: "software",
-      title: "Software Engineering",
-      description: "Build robust web, mobile, and backend applications using modern tools and frameworks.",
-      color: "var(--google-blue)",
-      icon: "</>"
-    },
-    {
-      id: "cloud",
-      title: "Cloud & Infrastructure",
-      description: "Learn how to deploy, scale, and manage applications on Google Cloud Platform.",
-      color: "var(--google-green)",
-      icon: "☁️"
-    },
-    {
-      id: "data",
-      title: "Data & AI",
-      description: "Explore machine learning, data science, and AI technologies to solve real-world problems.",
-      color: "var(--primary-yellow)",
-      icon: "🧠"
-    },
-    {
-      id: "design",
-      title: "UI/UX Design",
-      description: "Craft beautiful and user-centric interfaces that deliver amazing experiences.",
-      color: "var(--google-red)",
-      icon: "✨"
-    }
-  ];
-
   return (
     <main className={styles.main}>
-      {/* Hero Section */}
-      <section className={`${styles.hero} container`}>
-        <div className="animate-slide-down">
-          <div className={styles.heroBadge}>Welcome to GDGOC LASU</div>
-          <h1 className={styles.heroTitle}>
-            Empowering Next-Gen Innovators
-          </h1>
+
+      {/* ── HERO ── */}
+      <section id="home" className={`${styles.hero} section-cream`}>
+        {/* Figma-style custom cursor */}
+        <HeroCursor />
+
+        {/* Dot-grid background pattern */}
+        <div className={styles.heroDotGrid} aria-hidden="true" />
+
+        {/* Decorative blobs */}
+        <div className={styles.blobBlue} aria-hidden="true" />
+        <div className={styles.blobGreen} aria-hidden="true" />
+        <div className={styles.blobYellow} aria-hidden="true" />
+
+        {/* Draggable tech chips */}
+        <DraggableChips />
+
+        {/* Center content */}
+        <div className={styles.heroCenter}>
+          {/* GDG badge */}
+          <div className={styles.heroBadge}>
+            <div className={styles.heroBadgeDots}>
+              <span style={{ background: 'var(--google-blue)' }} />
+              <span style={{ background: 'var(--google-red)' }} />
+              <span style={{ background: 'var(--google-yellow)' }} />
+              <span style={{ background: 'var(--google-green)' }} />
+            </div>
+            <span>Google Developer Groups On Campus · LASU</span>
+          </div>
+
+          {/* 3 large colored dots (gdgbabcock style) */}
+          <div className={styles.heroDotsRow} aria-hidden="true">
+            <span className={styles.heroDot} style={{ background: 'var(--google-blue)' }} />
+            <span className={styles.heroDot} style={{ background: 'var(--google-red)' }} />
+            <span className={styles.heroDot} style={{ background: 'var(--google-green)' }} />
+          </div>
+
+          {/* Word-reveal headline */}
+          <AnimatedHeroTitle text="Your tech journey starts here" />
+
           <p className={styles.heroSubtitle}>
-            Join the largest community of tech enthusiasts, developers, and designers at Lagos State University. Learn, connect, and build together.
+            Collaborate with designers, developers, and innovators shaping
+            the future of tech at Lagos State University.
           </p>
+
           <div className={styles.heroActions}>
-            <Link href="#join" className="btn-primary">Become a Member</Link>
-            <Link href="#events" className="btn-secondary">Upcoming Events</Link>
+            <a href="#join" className="btn-primary">
+              Join The Community
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </a>
+            <a href="#tracks" className="btn-outline">
+              Explore Tracks
+            </a>
+          </div>
+
+          {/* Social proof strip */}
+          <div className={styles.heroSocialProof}>
+            <div className={styles.avatarStack} aria-hidden="true">
+              {['#4285F4','#EA4335','#FBBC05','#34A853','#8B4EFF'].map((c, i) => (
+                <span key={i} className={styles.avatar} style={{ background: c, zIndex: 5 - i }} />
+              ))}
+            </div>
+            <p>
+              <strong>500+ members</strong> already building the future
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Ticker Tape */}
-      <div className={styles.tickerWrapper}>
-        <div className={styles.tickerContent}>
-          {Array(10).fill("LEARN • CONNECT • GROW • ").join("")}
-        </div>
-      </div>
-
-      /* Highlights / Tracks Section */
-      <section id="tracks" className={`container ${styles.section}`}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Focus Areas</h2>
-          <p className={styles.sectionSubtitle}>Discover your passion across our diverse technical tracks.</p>
-        </div>
-        
-        <div className={styles.trackGrid}>
-          {tracks.map((track) => (
-            <div 
-              key={track.id} 
-              className={styles.trackCard}
-              style={{ '--track-color': track.color } as React.CSSProperties}
-            >
-              <div className={styles.trackIcon}>{track.icon}</div>
-              <h3 className={styles.trackTitle}>{track.title}</h3>
-              <p className={styles.trackDesc}>{track.description}</p>
+      {/* ── STATS BAR ── */}
+      <section className={`${styles.statsSection} section-dark`}>
+        <div className={`container ${styles.statsGrid}`}>
+          {stats.map((stat, i) => (
+            <div key={i} className={styles.statItem}>
+              <div className={styles.statNumber}>
+                <AnimatedCounter
+                  target={stat.value}
+                  suffix={stat.suffix}
+                  duration={1800}
+                />
+              </div>
+              <div className={styles.statLabel}>{stat.label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Why Join Us Section */}
-      <section id="why-join" className={styles.whyJoinSection}>
+      {/* ── MARQUEE ── */}
+      <div className={styles.marqueeSection}>
+        <Marquee items={marqueeItems} />
+      </div>
+
+      {/* ── WHY JOIN ── */}
+      <section id="why-join" className={`${styles.whySection} section-dark`}>
         <div className="container">
-          <div className={styles.whyJoinGrid}>
-            <div className={styles.whyJoinContent}>
-              <h2 className={styles.sectionTitle}>Why Join Us?</h2>
-              <ul className={styles.benefitsList}>
-                <li>
-                  <strong style={{color: 'var(--google-blue)'}}>Hands-on Workshops</strong>
-                  <p>Learn directly through project-building and practical expert-led sessions.</p>
-                </li>
-                <li>
-                  <strong style={{color: 'var(--primary-yellow)'}}>Networking Opportunities</strong>
-                  <p>Connect with industry leaders, alumni, and peers to grow your network.</p>
-                </li>
-                <li>
-                  <strong style={{color: 'var(--google-green)'}}>Mentorship</strong>
-                  <p>Get guided by experienced seniors and professionals in your field.</p>
-                </li>
-              </ul>
+          <ScrollReveal>
+            <div className={styles.sectionHeader}>
+              <p className={styles.sectionEyebrow}>Why GDGOC LASU?</p>
+              <h2 className={`${styles.sectionTitle} heading-font`}>
+                Because tech is better<br />when we build it together
+              </h2>
             </div>
-            <div className={styles.whyJoinVisual}>
-              {/* Abstract graphical element representing community */}
-              <div className={styles.abstractShape}>
-                <div className={`${styles.circle} ${styles.circleBlue}`}></div>
-                <div className={`${styles.circle} ${styles.circleRed}`}></div>
-                <div className={`${styles.circle} ${styles.circleYellow}`}></div>
-                <div className={`${styles.circle} ${styles.circleGreen}`}></div>
-              </div>
-            </div>
+          </ScrollReveal>
+
+          <div className={styles.benefitsGrid}>
+            {benefits.map((b, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div
+                  className={styles.benefitCard}
+                  style={{ '--card-accent': b.color } as React.CSSProperties}
+                >
+                  <div className={styles.benefitIcon}>{b.icon}</div>
+                  <h3 className={styles.benefitTitle}>{b.title}</h3>
+                  <p className={styles.benefitDesc}>{b.desc}</p>
+                </div>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className={`container ${styles.finalCta}`}>
-        <h2 className={styles.ctaTitle}>Ready to accelerate your career?</h2>
-        <p className={styles.ctaDesc}>Join us today and be part of an amazing community.</p>
-        <button className="btn-primary" style={{ fontSize: '1.2rem', padding: '1rem 3rem' }}>Join the Community</button>
+      {/* ── TRACKS ── */}
+      <section id="tracks" className={`${styles.tracksSection} section-cream`}>
+        <div className="container">
+          <ScrollReveal>
+            <div className={styles.sectionHeader}>
+              <p className={`${styles.sectionEyebrow} ${styles.eyebrowDark}`}>Learning Pathways</p>
+              <h2 className={`${styles.sectionTitle} ${styles.titleDark} heading-font`}>
+                Choose Your Path — Our 4 Tracks
+              </h2>
+              <p className={`${styles.sectionSubtitle} ${styles.subtitleDark}`}>
+                Streamlined structure for focused, high-quality learning experiences
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className={styles.tracksGrid}>
+            {tracks.map((track, i) => (
+              <ScrollReveal key={track.id} delay={i * 80}>
+                <div
+                  className={styles.trackCard}
+                  style={{ '--track-color': track.color, '--track-bg': track.bgColor } as React.CSSProperties}
+                >
+                  {/* Card header */}
+                  <div className={styles.trackHeader}>
+                    <div className={styles.trackIconBox}>
+                      {track.icon}
+                    </div>
+                    <h3 className={styles.trackTitle}>{track.title}</h3>
+                  </div>
+
+                  {/* Description */}
+                  <p className={styles.trackDesc}>{track.description}</p>
+
+                  {/* Tags */}
+                  <div className={styles.trackTags}>
+                    {track.tags.map((tag) => (
+                      <span key={tag} className={styles.trackTag}>{tag}</span>
+                    ))}
+                  </div>
+
+                  {/* Specialists */}
+                  <div className={styles.trackSpecialists}>
+                    <p className={styles.specialistsLabel}>SPECIALIST AREAS</p>
+                    <ul>
+                      {track.specialists.map((s) => (
+                        <li key={s}>{s}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
       </section>
+
+      {/* ── EVENTS TEASER ── */}
+      <section id="events" className={`${styles.eventsSection} section-dark`}>
+        <div className="container">
+          <ScrollReveal>
+            <div className={styles.sectionHeader}>
+              <p className={styles.sectionEyebrow}>What&apos;s Happening</p>
+              <h2 className={`${styles.sectionTitle} heading-font`}>Upcoming Events</h2>
+              <p className={styles.sectionSubtitle}>
+                Stay in the loop — workshops, hackathons, and community meetups.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          {/* Event placeholders */}
+          <div className={styles.eventsGrid}>
+            {[
+              { date: 'MAY', day: '10', title: 'Intro to Cloud Computing', type: 'Workshop', color: 'var(--google-blue)' },
+              { date: 'MAY', day: '24', title: 'GDGOC Hackathon 2025', type: 'Hackathon', color: 'var(--google-red)' },
+              { date: 'JUN', day: '07', title: 'UI/UX Design Bootcamp', type: 'Bootcamp', color: 'var(--google-green)' },
+            ].map((event, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div className={styles.eventCard} style={{ '--event-color': event.color } as React.CSSProperties}>
+                  <div className={styles.eventDate}>
+                    <span className={styles.eventMonth}>{event.date}</span>
+                    <span className={styles.eventDay}>{event.day}</span>
+                  </div>
+                  <div className={styles.eventInfo}>
+                    <span className={styles.eventType}>{event.type}</span>
+                    <h3 className={styles.eventTitle}>{event.title}</h3>
+                  </div>
+                  <div className={styles.eventArrow} aria-hidden="true">→</div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA ── */}
+      <section id="join" className={`${styles.ctaSection} section-cream`}>
+        <div className="container">
+          <ScrollReveal>
+            <div className={styles.ctaCard}>
+              {/* Decorative elements */}
+              <div className={styles.ctaDecorLeft} aria-hidden="true" />
+              <div className={styles.ctaDecorRight} aria-hidden="true" />
+
+              <div className={styles.ctaContent}>
+                <h2 className={`${styles.ctaTitle} heading-font`}>
+                  Are you ready to start<br />your journey?
+                </h2>
+                <p className={styles.ctaDesc}>
+                  Join hundreds of students learning, building, and growing with GDGOC LASU.
+                </p>
+                <a href="#" className="btn-primary">
+                  Join The Community
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </a>
+                <p className={styles.ctaNote}>
+                  After joining, check your email for next steps and community access links ✦
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
     </main>
   );
 }
