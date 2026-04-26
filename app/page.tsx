@@ -178,30 +178,13 @@ export default function Home() {
         {/* Figma-style custom cursor */}
         <HeroCursor />
 
-        {/* Dot-grid background pattern */}
-        <div className={styles.heroDotGrid} aria-hidden="true" />
-
-        {/* Decorative blobs */}
-        <div className={styles.blobBlue} aria-hidden="true" />
-        <div className={styles.blobGreen} aria-hidden="true" />
-        <div className={styles.blobYellow} aria-hidden="true" />
 
         {/* Draggable tech chips */}
         <DraggableChips />
 
         {/* Center content */}
         <div className={styles.heroCenter}>
-          {/* GDG badge */}
-          <div className={styles.heroBadge}>
-            <div className={styles.heroBadgeDots}>
-              <span style={{ background: 'var(--google-blue)' }} />
-              <span style={{ background: 'var(--google-red)' }} />
-              <span style={{ background: 'var(--google-yellow)' }} />
-              <span style={{ background: 'var(--google-green)' }} />
-            </div>
-            <span>Google Developer Groups On Campus · LASU</span>
-          </div>
-
+         
           {/* 3 large colored dots (gdgbabcock style) */}
           <div className={styles.heroDotsRow} aria-hidden="true">
             <span className={styles.heroDot} style={{ background: 'var(--google-blue)' }} />

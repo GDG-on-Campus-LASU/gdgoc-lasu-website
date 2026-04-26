@@ -38,42 +38,8 @@
   flex-shrink: 0;
 }
 
-.logoMark {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-  width: 24px;
-  height: 24px;
-}
-
-.logoDot {
-  border-radius: 50%;
-  width: 100%;
-  height: 100%;
-}
-
-.logoText {
-  display: flex;
-  align-items: baseline;
-  gap: 0.3rem;
-}
-
-/* Default: dark text (hero is cream background) */
-.logoMain {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--black);
-  letter-spacing: -0.02em;
-}
-
-.logoSub {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 0.72rem;
-  color: var(--text-on-cream-muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.logoImage {
+  display: block;
 }
 
 /* ── Nav Links ── */

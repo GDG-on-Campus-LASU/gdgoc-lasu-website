@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import styles from './Navbar.module.css';
 
@@ -26,16 +27,15 @@ export default function Navbar() {
       <div className={`container ${styles.navContainer}`}>
         {/* Logo */}
         <Link href="/" className={styles.logo}>
-          <div className={styles.logoMark}>
-            <span className={styles.logoDot} style={{ background: 'var(--google-blue)' }} />
-            <span className={styles.logoDot} style={{ background: 'var(--google-red)' }} />
-            <span className={styles.logoDot} style={{ background: 'var(--google-yellow)' }} />
-            <span className={styles.logoDot} style={{ background: 'var(--google-green)' }} />
-          </div>
-          <div className={styles.logoText}>
-            <span className={styles.logoMain}>GDGOC</span>
-            <span className={styles.logoSub}>LASU</span>
-          </div>
+          <Image 
+            src="/GDGLogo.png" 
+            alt="GDGOC LASU Logo" 
+            width={280} 
+            height={50} 
+            className={styles.logoImage}
+            style={{ width: 'auto', height: '36px', objectFit: 'contain' }}
+            priority
+          />
         </Link>
 
         {/* Desktop Nav */}
