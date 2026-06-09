@@ -2,9 +2,8 @@
 
 import ScrollReveal from './components/ScrollReveal';
 import AnimatedCounter from './components/AnimatedCounter';
-import DraggableChips from './components/DraggableChips';
-import HeroCursor from './components/HeroCursor';
 import styles from './page.module.css';
+import { GraduationCap, Rocket, Users, Trophy } from 'lucide-react';
 
 
 
@@ -62,7 +61,7 @@ const tracks = [
     ],
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
       </svg>
     ),
   },
@@ -81,7 +80,7 @@ const tracks = [
     ],
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
       </svg>
     ),
   },
@@ -100,7 +99,7 @@ const tracks = [
     ],
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/>
+        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" /><path d="M12 8v4l3 3" />
       </svg>
     ),
   },
@@ -119,7 +118,7 @@ const tracks = [
     ],
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+        <circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" y1="9" x2="9.01" y2="9" /><line x1="15" y1="9" x2="15.01" y2="9" />
       </svg>
     ),
   },
@@ -129,25 +128,25 @@ const tracks = [
 const benefits = [
   {
     color: 'var(--google-blue)',
-    icon: '🎓',
+    icon: <GraduationCap size={24} />,
     title: 'Learn & Grow',
     desc: 'Access to workshops, resources, and mentorship from industry professionals.',
   },
   {
     color: 'var(--google-green)',
-    icon: '🚀',
+    icon: <Rocket size={24} />,
     title: 'Build Projects',
     desc: 'Hands-on experience with real-world projects and cutting-edge technologies.',
   },
   {
     color: 'var(--google-yellow)',
-    icon: '🤝',
+    icon: <Users size={24} />,
     title: 'Network',
     desc: 'Connect with industry professionals, alumni, and passionate peers.',
   },
   {
     color: 'var(--google-red)',
-    icon: '🏆',
+    icon: <Trophy size={24} />,
     title: 'Get Recognized',
     desc: 'Earn certificates, showcase achievements, and build your portfolio.',
   },
@@ -175,53 +174,48 @@ export default function Home() {
 
       {/* ── HERO ── */}
       <section id="home" className={`${styles.hero} section-cream`}>
-        {/* Figma-style custom cursor */}
-        <HeroCursor />
+        <div className="container">
+          {/* Center content */}
+          <div className={styles.heroCenter}>
 
-
-        {/* Draggable tech chips */}
-        <DraggableChips />
-
-        {/* Center content */}
-        <div className={styles.heroCenter}>
-         
-          {/* 3 large colored dots (gdgbabcock style) */}
-          <div className={styles.heroDotsRow} aria-hidden="true">
-            <span className={styles.heroDot} style={{ background: 'var(--google-blue)' }} />
-            <span className={styles.heroDot} style={{ background: 'var(--google-red)' }} />
-            <span className={styles.heroDot} style={{ background: 'var(--google-green)' }} />
-          </div>
-
-          {/* Word-reveal headline */}
-          <AnimatedHeroTitle text="Your tech journey starts here" />
-
-          <p className={styles.heroSubtitle}>
-            Collaborate with designers, developers, and innovators shaping
-            the future of tech at Lagos State University.
-          </p>
-
-          <div className={styles.heroActions}>
-            <a href="#join" className="btn-primary">
-              Join The Community
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </a>
-            <a href="#tracks" className="btn-outline">
-              Explore Tracks
-            </a>
-          </div>
-
-          {/* Social proof strip */}
-          <div className={styles.heroSocialProof}>
-            <div className={styles.avatarStack} aria-hidden="true">
-              {['#4285F4','#EA4335','#FBBC05','#34A853','#8B4EFF'].map((c, i) => (
-                <span key={i} className={styles.avatar} style={{ background: c, zIndex: 5 - i }} />
-              ))}
+            {/* 3 large colored dots (gdgbabcock style) */}
+            <div className={styles.heroDotsRow} aria-hidden="true">
+              <span className={styles.heroDot} style={{ background: 'var(--google-blue)' }} />
+              <span className={styles.heroDot} style={{ background: 'var(--google-red)' }} />
+              <span className={styles.heroDot} style={{ background: 'var(--google-green)' }} />
             </div>
-            <p>
-              <strong>500+ members</strong> already building the future
+
+            {/* Word-reveal headline */}
+            <AnimatedHeroTitle text="Your tech journey starts here" />
+
+            <p className={styles.heroSubtitle}>
+              Collaborate with designers, developers, and innovators shaping
+              the future of tech at Lagos State University.
             </p>
+
+            <div className={styles.heroActions}>
+              <a href="#join" className="btn-primary">
+                Join The Community
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+              <a href="#tracks" className="btn-outline">
+                Explore Tracks
+              </a>
+            </div>
+
+            {/* Social proof strip */}
+            <div className={styles.heroSocialProof}>
+              <div className={styles.avatarStack} aria-hidden="true">
+                {['#4285F4', '#EA4335', '#FBBC05', '#34A853', '#8B4EFF'].map((c, i) => (
+                  <span key={i} className={styles.avatar} style={{ background: c, zIndex: 5 - i }} />
+                ))}
+              </div>
+              <p>
+                <strong>500+ members</strong> already building the future
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -391,7 +385,7 @@ export default function Home() {
                 <a href="#" className="btn-primary">
                   Join The Community
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
                 <p className={styles.ctaNote}>

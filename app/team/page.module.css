@@ -1,0 +1,282 @@
+/* ============================================================
+   Team Page Styles
+   ============================================================ */
+
+.main {
+  min-height: 100vh;
+}
+
+.teamSection {
+  padding: 9rem 0 7rem;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--cream);
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Background light glows */
+.blobBlueLight {
+  position: absolute;
+  top: 15%;
+  left: 5%;
+  width: 450px;
+  height: 450px;
+  background: var(--google-blue);
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blobGreenLight {
+  position: absolute;
+  top: 45%;
+  right: 5%;
+  width: 400px;
+  height: 400px;
+  background: var(--google-green);
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blobYellowLight {
+  position: absolute;
+  bottom: 15%;
+  left: 10%;
+  width: 350px;
+  height: 350px;
+  background: var(--google-yellow);
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heroHeader {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  animation: fadeInDown 0.8s ease forwards;
+  position: relative;
+  z-index: 5;
+}
+
+.heroEyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--google-blue);
+  margin-bottom: 1rem;
+}
+
+.heroTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--black);
+  margin-bottom: 1.5rem;
+}
+
+.heroSubtitle {
+  font-size: 1.1rem;
+  color: var(--text-on-cream-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Category Filters styling */
+.filterContainer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 10;
+  animation: fadeInDown 0.8s 0.2s ease forwards;
+  opacity: 0;
+}
+
+.filterTab {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--text-on-cream-muted);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.filterTab:hover {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--black);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.activeTab {
+  background: var(--black);
+  color: var(--cream);
+  border-color: var(--black);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.activeTab:hover {
+  background: var(--black);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+  position: relative;
+  z-index: 5;
+}
+
+.teamCard {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.03);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease;
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+  transform: translateY(28px);
+  height: 100%;
+}
+
+.teamCard:hover {
+  transform: translateY(-10px) !important;
+  box-shadow: 0 20px 40px var(--accent-glow);
+  border-color: var(--card-accent);
+}
+
+.cardImageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--cream-dark);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.placeholderAvatar {
+  width: 50%;
+  height: 50%;
+  opacity: 0.2;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+  filter: grayscale(15%) contrast(102%);
+}
+
+.teamCard:hover .cardImage {
+  transform: scale(1.06);
+  filter: grayscale(0%) contrast(100%);
+}
+
+.cardContent {
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  border-top: 4px solid var(--card-accent, var(--google-blue));
+  background-color: #FFFFFF;
+}
+
+.cardName {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 0.3rem;
+}
+
+.cardRole {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-on-cream-muted);
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.socialLinks {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.socialLink {
+  color: var(--black);
+  opacity: 0.4;
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+}
+
+.socialLink:hover {
+  opacity: 1;
+  transform: scale(1.15);
+  color: var(--card-accent, var(--google-blue));
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .teamSection {
+    padding: 7rem 0 5rem;
+  }
+
+  .heroTitle {
+    font-size: 2.2rem;
+  }
+}

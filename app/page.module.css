@@ -9,6 +9,7 @@
     opacity: 0;
     transform: translateY(105%);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -16,19 +17,41 @@
 }
 
 @keyframes floatBlob {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33%       { transform: translateY(-18px) rotate(3deg); }
-  66%       { transform: translateY(-8px) rotate(-2deg); }
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  33% {
+    transform: translateY(-18px) rotate(3deg);
+  }
+
+  66% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
 }
 
 @keyframes pulseDot {
-  0%, 100% { transform: scale(1); }
-  50%       { transform: scale(1.1); }
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
 }
 
 @keyframes fadeInHero {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes revealUp {
@@ -36,6 +59,7 @@
     opacity: 0;
     transform: translateY(28px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -43,13 +67,25 @@
 }
 
 @keyframes marqueeScroll {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes counterFadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ─────────────────────────────────────────────────────────── */
@@ -109,12 +145,13 @@
   min-height: 100vh;
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 7rem 2rem 4rem;
   position: relative;
   overflow: hidden;
-  cursor: none; /* Custom Figma cursor takes over */
+  padding: 8rem 0 4rem;
+}
+
+.hero :global(.container) {
+  width: 100%;
 }
 
 
@@ -122,7 +159,7 @@
 .heroDotGrid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
   pointer-events: none;
   z-index: 0;
@@ -169,81 +206,7 @@
   animation-delay: -2s;
 }
 
-/* Chips wrapper — full cover overlay inside hero */
-.chipsWrapper {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none; /* let clicks through to heroCenter text */
-}
 
-/* Individual draggable chip */
-.floatingChip {
-  position: absolute;
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 0.4rem 0.9rem;
-  border: 1.5px solid;
-  border-radius: 9999px;
-  background: rgba(250, 247, 242, 0.82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  white-space: nowrap;
-  pointer-events: auto;
-  cursor: none;           /* hide native cursor — our custom one takes over */
-  user-select: none;
-  touch-action: none;
-  transition: box-shadow 0.2s ease, transform 0.15s ease;
-  will-change: transform;
-}
-
-.floatingChip:hover {
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
-  transform: scale(1.06);
-}
-
-.chipDragging {
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-  transform: scale(1.1) rotate(-2deg) !important;
-  transition: box-shadow 0.15s ease !important;
-}
-
-/* ── Custom Figma cursor ── */
-.heroCursor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0;
-  /* No transition on transform — must be snappy */
-  will-change: transform;
-  transform: translate(-100px, -100px);
-}
-
-.heroCursorGrab svg path,
-.heroCursorGrab svg {
-  /* slightly different tint when grabbing */
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-}
-
-.cursorLabel {
-  position: absolute;
-  top: 18px;
-  left: 14px;
-  background: #4285F4;
-  color: #fff;
-  font-size: 0.62rem;
-  font-weight: 800;
-  padding: 0.12rem 0.42rem;
-  border-radius: 4px;
-  font-family: var(--font-heading);
-  white-space: nowrap;
-  letter-spacing: 0.04em;
-  box-shadow: 0 2px 6px rgba(66, 133, 244, 0.4);
-}
 
 /* Center all hero content */
 .heroCenter {
@@ -251,8 +214,9 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  max-width: 760px;
+  align-items: flex-start;
+  text-align: left;
+  max-width: 800px;
   width: 100%;
 }
 
@@ -304,7 +268,7 @@
 .heroDotsRow {
   display: flex;
   gap: 0.55rem;
-  justify-content: center;
+  justify-content: flex-start;
   margin-bottom: 1.5rem;
   animation: fadeInHero 0.5s 0.2s ease forwards;
   opacity: 0;
@@ -318,21 +282,26 @@
   animation: pulseDot 3s ease-in-out infinite;
 }
 
-.heroDot:nth-child(2) { animation-delay: 0.4s; }
-.heroDot:nth-child(3) { animation-delay: 0.8s; }
+.heroDot:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.heroDot:nth-child(3) {
+  animation-delay: 0.8s;
+}
 
 /* Word-reveal headline */
 .heroTitle {
   font-family: var(--font-heading);
-  font-size: clamp(3rem, 7.5vw, 6rem);
+  font-size: clamp(3rem, 7.5vw, 5.5rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.045em;
   color: var(--text-on-cream);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0 0.3em;
 }
 
@@ -350,11 +319,11 @@
 }
 
 .heroSubtitle {
-  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
   color: var(--text-on-cream-muted);
-  max-width: 520px;
+  max-width: 620px;
   line-height: 1.75;
-  margin: 0 auto 2.25rem;
+  margin: 0 0 2.5rem 0;
   animation: revealUp 0.8s 0.95s ease forwards;
   opacity: 0;
 }
@@ -362,11 +331,11 @@
 .heroActions {
   display: flex;
   gap: 0.875rem;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   animation: revealUp 0.8s 1.15s ease forwards;
   opacity: 0;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3.5rem;
 }
 
 /* Social proof */
@@ -496,46 +465,61 @@
 
 .benefitsGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
 }
 
 .benefitCard {
   background-color: var(--black-card);
   border: 1px solid var(--black-border);
   border-top: 4px solid var(--card-accent);
-  border-radius: var(--radius-lg);
-  padding: 2.25rem 1.75rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: var(--radius-xl);
+  padding: 4rem 3rem;
+  transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   height: 100%;
+  translate: 0 0;
 }
 
 .benefitCard:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  translate: 0 -10px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
 }
 
 .benefitIcon {
-  font-size: 2rem;
-  margin-bottom: 1.25rem;
+  color: var(--card-accent);
+  margin-bottom: 2rem;
   display: inline-flex;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+}
+
+.benefitIcon svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.benefitCard:hover .benefitIcon {
+  transform: scale(1.12);
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .benefitTitle {
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.6rem;
   font-weight: 700;
   color: var(--text-on-dark);
-  margin-bottom: 0.75rem;
+  margin-bottom: 1.1rem;
 }
 
 .benefitDesc {
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   color: var(--text-on-dark-muted);
-  line-height: 1.65;
+  line-height: 1.75;
 }
 
 /* ============================================================
@@ -847,13 +831,16 @@
    RESPONSIVE
    ============================================================ */
 
-@media (max-width: 1100px) {
-  .benefitsGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 @media (max-width: 900px) {
+  .benefitsGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .benefitCard {
+    padding: 3rem 2rem;
+  }
+
   .statsGrid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -883,10 +870,6 @@
   .heroActions {
     flex-direction: column;
     align-items: center;
-  }
-
-  .benefitsGrid {
-    grid-template-columns: 1fr;
   }
 
   .statsGrid {

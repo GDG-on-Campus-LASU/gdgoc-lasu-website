@@ -16,10 +16,10 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: '#home', label: 'Home' },
-    { href: '#tracks', label: 'Tracks' },
-    { href: '#events', label: 'Events' },
-    { href: '#team', label: 'Team' },
+    { href: '/', label: 'Home' },
+    { href: '/#tracks', label: 'Tracks' },
+    { href: '/#events', label: 'Events' },
+    { href: '/team', label: 'Team' },
   ];
 
   return (
@@ -27,11 +27,11 @@ export default function Navbar() {
       <div className={`container ${styles.navContainer}`}>
         {/* Logo */}
         <Link href="/" className={styles.logo}>
-          <Image 
-            src="/GDGLogo.png" 
-            alt="GDGOC LASU Logo" 
-            width={280} 
-            height={50} 
+          <Image
+            src="/GDGLogo.png"
+            alt="GDGOC LASU Logo"
+            width={280}
+            height={50}
             className={styles.logoImage}
             style={{ width: 'auto', height: '36px', objectFit: 'contain' }}
             priority
@@ -52,7 +52,7 @@ export default function Navbar() {
           <a href="#join" className={`btn-primary ${styles.joinBtn}`}>
             Join Us
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
           <button

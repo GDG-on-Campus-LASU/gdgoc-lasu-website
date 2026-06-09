@@ -1,4 +1,4 @@
-# CLAUDE.md — Project Documentation and Agent Guidelines
+r# CLAUDE.md — Project Documentation and Agent Guidelines
 
 ## Purpose
 
