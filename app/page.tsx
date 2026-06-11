@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import ScrollReveal from './components/ScrollReveal';
 import AnimatedCounter from './components/AnimatedCounter';
 import styles from './page.module.css';
@@ -165,16 +166,36 @@ const marqueeItems = [
   'LEARN', 'CONNECT', 'GROW', 'BUILD', 'INNOVATE', 'DESIGN', 'SHIP',
 ];
 
+const heroImages = [
+  '/HeroBg.jpg',
+  '/HeroBg1.jpg',
+  '/HeroBg2.jpg',
+  '/HeroBg3.jpg',
+  '/HeroBg4.jpg',
+  '/HeroBg5.jpg',
+  '/HeroBg6.jpg',
+  '/HeroBg7.jpg',
+];
+
 /* ════════════════════════════════════════
    MAIN PAGE
-════════════════════════════════════════ */
+   ════════════════════════════════════════ */
 export default function Home() {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <main className={styles.main}>
 
       {/* ── HERO ── */}
       <section id="home" className={`${styles.hero} section-cream`}>
-        <div className="container">
+        <div className={`container ${styles.heroGrid}`}>
           {/* Center content */}
           <div className={styles.heroCenter}>
 
@@ -215,6 +236,21 @@ export default function Home() {
               <p>
                 <strong>500+ members</strong> already building the future
               </p>
+            </div>
+          </div>
+
+          {/* Right visual content */}
+          <div className={styles.heroVisual}>
+            <div className={styles.imageWrapper}>
+              <div className={styles.imageBgDecor} />
+              {heroImages.map((src, index) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={`GDGOC LASU community ${index + 1}`}
+                  className={`${styles.heroImage} ${index === currentImageIndex ? styles.activeImage : ''}`}
+                />
+              ))}
             </div>
           </div>
         </div>
