@@ -21,7 +21,21 @@ const AvatarPlaceholder = () => (
   </svg>
 );
 
-const teamMembers = [
+interface TeamMember {
+  name: string;
+  role: string;
+  color: string;
+  glowColor: string;
+  category: string;
+  image?: string;
+  socials: {
+    linkedin?: string;
+    twitter?: string;
+    github?: string;
+  };
+}
+
+const teamMembers: TeamMember[] = [
   {
     name: 'Oluwatimilehin Alarape',
     role: 'GDG Campus Lead',
