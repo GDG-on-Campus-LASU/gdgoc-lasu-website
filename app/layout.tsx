@@ -31,6 +31,9 @@ export const metadata: Metadata = {
     "cloud",
     "AI",
   ],
+  icons: {
+    icon: "/gdg-favicon.gif",
+  },
   openGraph: {
     title: "GDGOC LASU | Google Developer Groups On Campus",
     description:
