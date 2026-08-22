@@ -449,14 +449,19 @@ export default function Home() {
                 <p className={styles.ctaDesc}>
                   Join hundreds of students learning, building, and growing with GDGOC LASU.
                 </p>
-                <a href="/register" className="btn-primary">
+                <a
+                  href="https://gdg.community.dev/gdg-on-campus-lagos-state-university-ojo-nigeria/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
                   Join The Community
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
                 <p className={styles.ctaNote}>
-                  After joining, check your email for next steps and community access links ✦
+                  Be sure to join our official Google Developer Groups platform page for event updates and member perks ✦
                 </p>
               </div>
             </div>

@@ -49,12 +49,17 @@ export default function Navbar() {
 
         {/* CTA + Hamburger */}
         <div className={styles.navActions}>
-          <Link href="/#join" className={`btn-primary ${styles.joinBtn}`}>
+          <a
+            href="https://gdg.community.dev/gdg-on-campus-lagos-state-university-ojo-nigeria/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`btn-primary ${styles.joinBtn}`}
+          >
             Join Us
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          </Link>
+          </a>
           <button
             className={`${styles.hamburger} ${menuOpen ? styles.hamburgerOpen : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
@@ -78,9 +83,15 @@ export default function Navbar() {
             {link.label}
           </Link>
         ))}
-        <Link href="/#join" className={`btn-primary ${styles.mobileCta}`} onClick={() => setMenuOpen(false)}>
+        <a
+          href="https://gdg.community.dev/gdg-on-campus-lagos-state-university-ojo-nigeria/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`btn-primary ${styles.mobileCta}`}
+          onClick={() => setMenuOpen(false)}
+        >
           Join Us →
-        </Link>
+        </a>
       </div>
     </nav>
   );

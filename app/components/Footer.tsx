@@ -83,6 +83,7 @@ export default function Footer() {
         <div className={styles.linksCol}>
           <h3 className={styles.colTitle}>Community</h3>
           <ul className={styles.linkList}>
+            <li><a href="https://gdg.community.dev/gdg-on-campus-lagos-state-university-ojo-nigeria/" target="_blank" rel="noopener noreferrer">GDG Platform</a></li>
             <li><a href="#">Discord</a></li>
             <li><a href="#">WhatsApp</a></li>
             <li><a href="#">Newsletter</a></li>
