@@ -63,7 +63,8 @@ export default function Footer() {
             <li><Link href="/">Home</Link></li>
             <li><Link href="#tracks">Tracks</Link></li>
             <li><Link href="#events">Events</Link></li>
-            <li><Link href="#team">Team</Link></li>
+            <li><Link href="/register">Register</Link></li>
+            <li><Link href="/team">Team</Link></li>
           </ul>
         </div>
 

@@ -215,8 +215,8 @@ export default function Home() {
             </p>
 
             <div className={styles.heroActions}>
-              <a href="#join" className="btn-primary">
-                Join The Community
+              <a href="/register" className="btn-primary">
+                Register for Bootcamp
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -369,36 +369,67 @@ export default function Home() {
         <div className="container">
           <ScrollReveal>
             <div className={styles.sectionHeader}>
-              <p className={styles.sectionEyebrow}>What&apos;s Happening</p>
-              <h2 className={`${styles.sectionTitle} heading-font`}>Upcoming Events</h2>
+              <p className={styles.sectionEyebrow}>Bootcamp 2026</p>
+              <h2 className={`${styles.sectionTitle} heading-font`}>One Intensive Program. Four Career Tracks.</h2>
               <p className={styles.sectionSubtitle}>
-                Stay in the loop — workshops, hackathons, and community meetups.
+                A focused learning sprint for LASU students ready to build practical projects,
+                collaborate in teams, and get mentorship from the GDGOC LASU community.
               </p>
             </div>
           </ScrollReveal>
 
-          {/* Event placeholders */}
-          <div className={styles.eventsGrid}>
-            {[
-              { date: 'MAY', day: '10', title: 'Intro to Cloud Computing', type: 'Workshop', color: 'var(--google-blue)' },
-              { date: 'MAY', day: '24', title: 'GDGOC Hackathon 2025', type: 'Hackathon', color: 'var(--google-red)' },
-              { date: 'JUN', day: '07', title: 'UI/UX Design Bootcamp', type: 'Bootcamp', color: 'var(--google-green)' },
-            ].map((event, i) => (
-              <ScrollReveal key={i} delay={i * 100}>
-                <div className={styles.eventCard} style={{ '--event-color': event.color } as React.CSSProperties}>
-                  <div className={styles.eventDate}>
-                    <span className={styles.eventMonth}>{event.date}</span>
-                    <span className={styles.eventDay}>{event.day}</span>
+          <ScrollReveal delay={120}>
+            <div className={styles.bootcampPanel}>
+              <div className={styles.bootcampGlowBlue} aria-hidden="true" />
+              <div className={styles.bootcampGlowGreen} aria-hidden="true" />
+
+              <div className={styles.bootcampSummary}>
+                <p className={styles.bootcampLabel}>Flagship Program</p>
+                <h3 className={styles.bootcampTitle}>GDGOC LASU Career Bootcamp</h3>
+                <p className={styles.bootcampText}>
+                  Learn in cohorts, ship a real mini-project, and finish with a strong portfolio-ready
+                  outcome. Perfect for beginners and intermediate learners who want direction.
+                </p>
+
+                <div className={styles.bootcampMetaGrid}>
+                  <div className={styles.bootcampMetaItem}>
+                    <span>Duration</span>
+                    <strong>4 Weeks</strong>
                   </div>
-                  <div className={styles.eventInfo}>
-                    <span className={styles.eventType}>{event.type}</span>
-                    <h3 className={styles.eventTitle}>{event.title}</h3>
+                  <div className={styles.bootcampMetaItem}>
+                    <span>Format</span>
+                    <strong>Hybrid</strong>
                   </div>
-                  <div className={styles.eventArrow} aria-hidden="true">→</div>
+                  <div className={styles.bootcampMetaItem}>
+                    <span>Venue</span>
+                    <strong>LASU Campuses</strong>
+                  </div>
+                  <div className={styles.bootcampMetaItem}>
+                    <span>Seats</span>
+                    <strong>Limited Intake</strong>
+                  </div>
                 </div>
-              </ScrollReveal>
-            ))}
-          </div>
+              </div>
+
+              <div className={styles.bootcampDetails}>
+                <div className={styles.bootcampDateBlock}>
+                  <p className={styles.bootcampDateEyebrow}>Applications Open</p>
+                  <p className={styles.bootcampDateMain}>Now</p>
+                  <p className={styles.bootcampDateNote}>Priority review for early registrants</p>
+                </div>
+
+                <ul className={styles.bootcampList}>
+                  <li>Weekly mentor-led sessions and accountability check-ins.</li>
+                  <li>Hands-on tasks across Software, Cloud, AI, and Design tracks.</li>
+                  <li>Final demo day with project showcase and feedback.</li>
+                </ul>
+
+                <a href="/register" className="btn-primary-cream">
+                  Secure Your Bootcamp Spot
+                </a>
+              </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -418,7 +449,7 @@ export default function Home() {
                 <p className={styles.ctaDesc}>
                   Join hundreds of students learning, building, and growing with GDGOC LASU.
                 </p>
-                <a href="#" className="btn-primary">
+                <a href="/register" className="btn-primary">
                   Join The Community
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
